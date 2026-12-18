@@ -14,7 +14,7 @@ A hands-on home lab for learning Security Operations: log collection, detection 
 | Host | OS | Role | IP |
 |------|----|------|----|
 | win-victim | Windows 11 ARM | Endpoint / victim | TBD (Day 3) |
-| soc-lab | Ubuntu Server 24.04.5 ARM64 (QEMU, 4 GB / 2 vCPU / 64 GB) | SIEM / log collector | 192.168.29.119 (DHCP) |
+| soc-lab | Ubuntu Server 24.04.5 ARM64 (QEMU, 4 GB / 2 vCPU / 64 GB) | SIEM / log collector | 192.168.29.200 (static, netplan) |
 | kali | Kali Linux 2026.3 ARM64 (Apple Virtualization, 3 GB / 2 vCPU / 40 GB) | Attacker | 192.168.29.118 (DHCP) |
 
 **Hypervisor:** UTM on Apple Silicon (macOS)
@@ -39,6 +39,7 @@ writeups/    investigations and incident reports
 |------|------------|
 | 2026-12-16 | Day 1: set up lab SSD, installed hypervisor, downloaded ISOs, created repo |
 | 2026-12-17 | Day 2: installed Ubuntu Server (SIEM host) and Kali; verified Kali → SIEM connectivity |
+| 2026-12-18 | Day 3: gave the SIEM a static IP (192.168.29.200) via netplan; disabled cloud-init network config |
 
 ## Lessons Learned
 - Apple Silicon needs ARM64 ISOs; x86 images only run under slow emulation.
