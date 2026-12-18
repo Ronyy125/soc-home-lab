@@ -20,6 +20,12 @@ A hands-on home lab for learning Security Operations: log collection, detection 
 **Hypervisor:** UTM on Apple Silicon (macOS)
 **Network:** bridged to home LAN (temporary). UTM's QEMU and Apple Virtualization engines create separate NAT networks (192.168.64.0/24 vs 192.168.65.0/24) that can't reach each other, so both VMs are bridged for now. TODO: move to an isolated lab network before malware/attack exercises.
 
+## Windows Audit Configuration
+- Test users: `alice`, `bob` (for failed-login and account-change exercises)
+- `auditpol` enabled (Success and Failure): Logon, Account Lockout, User Account Management
+- Key event IDs: 4624 (logon), 4625 (failed logon), 4720 (user created), 4740 (account locked out)
+- Firewall: inbound ICMPv4 echo allowed for lab connectivity tests
+
 ## Tooling
 - SIEM: TBD (e.g. Wazuh, Splunk Free, Elastic)
 - Endpoint telemetry: Sysmon (TBD)
@@ -40,7 +46,7 @@ writeups/    investigations and incident reports
 | 2026-12-16 | Day 1: set up lab SSD, installed hypervisor, downloaded ISOs, created repo |
 | 2026-12-17 | Day 2: installed Ubuntu Server (SIEM host) and Kali; verified Kali → SIEM connectivity |
 | 2026-12-18 | Day 3: gave the SIEM a static IP (192.168.29.200) via netplan; disabled cloud-init network config |
-| 2026-12-18 | Day 3: installed Windows 11 Pro ARM64 victim (local account, UTM guest tools, ICMP allowed); verified Windows → SIEM and Kali → Windows connectivity |
+| 2026-12-18 | Day 3: installed Windows 11 Pro ARM64 victim (local account, UTM guest tools, ICMP allowed); verified Windows → SIEM and Kali → Windows connectivity; created test users and enabled logon/account auditing |
 
 ## Lessons Learned
 - Apple Silicon needs ARM64 ISOs; x86 images only run under slow emulation.
