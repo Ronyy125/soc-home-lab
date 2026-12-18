@@ -13,9 +13,9 @@ A hands-on home lab for learning Security Operations: log collection, detection 
 
 | Host | OS | Role | IP |
 |------|----|------|----|
-| win-victim | Windows 11 ARM | Endpoint / victim | TBD (Day 3) |
+| win-victim | Windows 11 Pro 24H2 ARM64 (QEMU, 4 GB / 4 vCPU / 64 GB, UTM guest tools) | Endpoint / victim | 192.168.29.119 (DHCP) |
 | soc-lab | Ubuntu Server 24.04.5 ARM64 (QEMU, 4 GB / 2 vCPU / 64 GB) | SIEM / log collector | 192.168.29.200 (static, netplan) |
-| kali | Kali Linux 2026.3 ARM64 (Apple Virtualization, 3 GB / 2 vCPU / 40 GB) | Attacker | 192.168.29.118 (DHCP) |
+| kali | Kali Linux 2026.3 ARM64 (Apple Virtualization, 3 GB / 2 vCPU / 40 GB) | Attacker | DHCP (currently 192.168.29.120) |
 
 **Hypervisor:** UTM on Apple Silicon (macOS)
 **Network:** bridged to home LAN (temporary). UTM's QEMU and Apple Virtualization engines create separate NAT networks (192.168.64.0/24 vs 192.168.65.0/24) that can't reach each other, so both VMs are bridged for now. TODO: move to an isolated lab network before malware/attack exercises.
@@ -40,11 +40,14 @@ writeups/    investigations and incident reports
 | 2026-12-16 | Day 1: set up lab SSD, installed hypervisor, downloaded ISOs, created repo |
 | 2026-12-17 | Day 2: installed Ubuntu Server (SIEM host) and Kali; verified Kali → SIEM connectivity |
 | 2026-12-18 | Day 3: gave the SIEM a static IP (192.168.29.200) via netplan; disabled cloud-init network config |
+| 2026-12-18 | Day 3: installed Windows 11 Pro ARM64 victim (local account, UTM guest tools, ICMP allowed); verified Windows → SIEM and Kali → Windows connectivity |
 
 ## Lessons Learned
 - Apple Silicon needs ARM64 ISOs; x86 images only run under slow emulation.
 - Ubuntu Server installer froze on UTM's Apple Virtualization engine; QEMU worked.
 - Kali's installer showed "Display output is not active" on QEMU (virtio-ramfb and virtio-gpu); Apple Virtualization worked.
+- Windows 11 setup: bypass the Microsoft-account/network requirement with the OOBE BypassNRO registry key to create a local account.
+- Remove the install ISO after setup, or a stray keypress at "Press any key to boot from CD" re-launches the installer.
 - Mixing UTM engines puts VMs on different NAT subnets; use one engine or bridged/isolated networking.
 
 ## Skills Demonstrated
